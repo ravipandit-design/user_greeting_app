@@ -27,8 +27,4 @@ public class GreetingController {
         return userRepository.findDistinctNames();
     }
 
-    @GetMapping("/hello")
-    public String sayHello() {
-        return "Hello from the Greeting App!";
-    }
 }
