@@ -1,15 +1,34 @@
 package com.example.user_greeting_app.controller;
 
-import org.springframework.web.bind.annotation.PathVariable;
+import com.example.user_greeting_app.model.User;
+import com.example.user_greeting_app.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
 
 @RestController
 public class GreetingController {
 
-    @PostMapping("/greet/{name}")
-    public String greet(@PathVariable String name) {
-        return "Hi, " + name;
+    @Autowired
+    private UserRepository userRepository;
+
+    @PostMapping("/greet")
+    public String greet(@RequestBody User user) {
+        userRepository.save(user);
+        return "Hi, " + user.getName();
+    }
+
+    @GetMapping("/users")
+    public List<String> fetchAllUsers() {
+        return userRepository.findDistinctNames();
+    }
+
+    @GetMapping("/hello")
+    public String sayHello() {
+        return "Hello from the Greeting App!";
     }
 }
-
